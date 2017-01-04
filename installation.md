@@ -27,8 +27,11 @@ nano /var/lib/pgsql/9.6/data/postgresql.conf
 nano /var/lib/pgsql/9.6/data/pg_hba.conf
 
 > host    all             all             127.0.0.1/32            trust
+
 > host    all             all             IP/24                   trust
+
 > host    all             all             IP/32                   trust
+
 
 sudo service postgresql-9.6 restart
 
@@ -69,7 +72,9 @@ bin/psql -p 9701 -c "CREATE EXTENSION citus;"
 nano /var/lib/pgsql/9.6/data/worker/pg_hba.conf
 
 > host    all             all             127.0.0.1/32            trust
+
 > host    all             all             IP/24                   trust
+
 > host    all             all             IP/32                   trust
 
 nano /var/lib/pgsql/9.6/data/worker/postgresql.conf
@@ -104,7 +109,9 @@ bin/psql -p 9700 -c "SELECT * from master_add_node('datanode1.xxx', 9701);"
 nano /var/lib/pgsql/9.6/data/master/pg_hba.conf
 
 > host    all             all             127.0.0.1/32            trust
+
 > host    all             all             IP/24                   trust
+
 > host    all             all             IP/32                   trust
 
 nano /var/lib/pgsql/9.6/data/master/postgresql.conf
